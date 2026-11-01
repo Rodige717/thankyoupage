@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hellodevis — Demande enregistrée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap">
+
+<!-- =====================================================================
+     TYP DES FORMULAIRES INSTANTANÉS META
+     Lien à mettre sur le bouton de l'écran de fin du formulaire :
+       https://<domaine>/?v=<verticale>&id_form=<id du formulaire>&utm_source=fba
+     v = assu | secu | solaire | energie | manut | voit | uti
+     La catégorie de la verticale d'origine n'est pas proposée.
+     Option : &masquer=assurance,securite,manut,energie pour forcer la liste.
+     Aperçu sans envoi : &apercu=hd2026
+     ===================================================================== -->
+
+<!-- ====== TRACEURS PUBLICITAIRES : chargés uniquement après consentement ====== -->
+<script>
+var GADS_ID         = 'AW-11139707353';
+var GADS_CONVERSION = 'AW-11139707353/cP1XCO_81YMdENnj6b8p';
+var FB_PIXEL_ID     = '502969573835971';
+var OAI_PIXEL_ID    = '9rk6Hd975fYzVJVPc4PQSc';
+var CLARITY_ID      = 'yqwwm5yf1s';   /* Microsoft Clarity : enregistrement des sessions */
+var POSTHOG_KEY     = 'phc_yXPEaGfcuwo8uAjUpSaGPPqipoGo7NvMkqzuv2EqKDGa';
+var POSTHOG_HOST    = 'https://eu.i.posthog.com';   /* hébergement européen */
+
+var consentOK = false;
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+
+(function(){
+  var g = document.createElement('script');
+  g.async = 1; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GADS_ID;
+  document.head.appendChild(g);
+})();
+gtag('js', new Date());
+gtag('config', GADS_ID);
+
+/* ===== Émission d'un événement vers Clarity ET PostHog =====
+   Les événements émis avant le chargement de PostHog sont mis en file. */
+window.__phFile = [];
+window.__phProps = {};
+function pister(nom, props){
+  if (window.clarity) { try { window.clarity('event', nom); } catch(e) {} }
+  if (window.posthog && posthog.capture) { try { posthog.capture(nom, props || {}); } catch(e) {} }
+  else { __phFile.push([nom, props || {}]); }
+}
+function propriete(cle, valeur){
+  if (window.clarity) { try { window.clarity('set', cle, valeur); } catch(e) {} }
+  __phProps[cle] = valeur;
+  if (window.posthog && posthog.register) { try { posthog.register(__phProps); } catch(e) {} }
+}
+
+function loadTrackers(){
+  if (consentOK) return;
+  consentOK = true;
+
+  /* Meta */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', FB_PIXEL_ID);
+  fbq('track', 'PageView');
+
+  /* PostHog : entonnoir + enregistrements. Les champs de saisie sont masqués. */
+  if (POSTHOG_KEY){
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset group setPersonProperties startSessionRecording stopSessionRecording get_session_id get_session_replay_url set_config opt_in_capturing opt_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init(POSTHOG_KEY, {
+      api_host: POSTHOG_HOST,
+      person_profiles: 'identified_only',
+      session_recording: { maskAllInputs: true }   /* aucun nom, mail ni téléphone enregistré */
+    });
+    if (window.__phFile) { for (var i=0;i<__phFile.length;i++) posthog.capture(__phFile[i][0], __phFile[i][1]); __phFile = []; }
+    if (window.__phProps) { posthog.register(__phProps); }
+  }
+
+  /* Microsoft Clarity */
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", CLARITY_ID);
+
+  /* ChatGPT */
+  !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  oaiq("init", { pixelId: OAI_PIXEL_ID, debug: false });
+}
+</script>
+
+<style>
+:root {
+  --bg: #f3f5f8;
+  --white: #fff;
+  --ink: #101a28;
+  --ink2: #4a5a6e;
+  --muted: #93a1b3;
+  --border: #dde3ec;
+  --blue: #1a4f7e;
+  --blue-dark: #123a5f;
+  --blue-light: #eef3f9;
+  --red: #c1272d;
+  --green: #147a45;
+  --green-light: #e9f6ee;
+  --green-border: #bfe4cd;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100vh; display:flex; flex-direction:column;
+}
+
+/* NAV */
+nav {
+  height:52px; display:flex; align-items:center;
+  padding:0 20px; background:var(--white); border-bottom:1px solid var(--border);
+}
+.logo { font-size:15px; font-weight:700; letter-spacing:-.02em; }
+.logo .d { color:var(--red); }
+.logo .u { color:var(--blue); }
+
+/* CONTENEUR */
+main { flex:1; padding:22px 20px 56px; }
+.wrap { max-width:560px; margin:0 auto; }
+
+/* ACCROCHE */
+.accroche { text-align:center; margin:0 0 18px; }
+.accroche p {
+  font-size:clamp(18px,4.4vw,22px); font-weight:700; color:var(--ink);
+  letter-spacing:-.02em; line-height:1.3;
+}
+.accroche strong { display:block; margin-top:2px; font-weight:800; }
+.accroche span {
+  display:inline-block; margin-top:11px; font-size:13px; font-weight:700;
+  color:var(--green); background:var(--green-light);
+  border:1px solid var(--green-border); border-radius:100px; padding:5px 13px;
+}
+
+/* PROGRESS */
+.progress-head {
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:12px; font-weight:600; color:var(--muted); margin-bottom:8px;
+}
+.progress-bar { height:4px; background:var(--border); border-radius:100px; overflow:hidden; }
+.progress-fill {
+  height:100%; width:14%; background:var(--blue);
+  border-radius:100px; transition:width .35s cubic-bezier(.4,0,.2,1);
+}
+
+.retour {
+  margin-top:10px; padding:6px 2px; background:none; border:0; cursor:pointer;
+  font-family:inherit; font-size:14px; font-weight:700; color:var(--blue);
+}
+.retour:hover { color:var(--blue-dark); text-decoration:underline; }
+.retour:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:6px; }
+.retour[hidden] { display:none; }
+
+/* CARDS */
+.card {
+  background:var(--white); border:1px solid var(--border); border-radius:16px;
+  padding:26px 22px; margin-top:14px; display:none;
+  box-shadow:0 1px 2px rgba(16,26,40,.04);
+}
+.card.active { display:block; animation:in .28s ease-out; }
+@keyframes in { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+@media (prefers-reduced-motion:reduce){ .card.active{animation:none} .progress-fill{transition:none} }
+
+.card h2 { font-size:20px; font-weight:700; letter-spacing:-.025em; line-height:1.25; margin-bottom:18px; }
+.card .sub { font-size:14px; color:var(--ink2); margin-top:-14px; margin-bottom:18px; }
+
+/* OPTIONS */
+.opt {
+  width:100%; text-align:left; font-family:inherit; cursor:pointer;
+  background:var(--white); border:1.5px solid var(--border);
+  border-radius:12px; padding:15px 16px; margin-bottom:10px;
+  font-size:16px; font-weight:600; color:var(--ink);
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  transition:border-color .15s, background .15s;
+}
+.opt:last-child { margin-bottom:0; }
+.opt .hint { font-size:13px; font-weight:500; color:var(--muted); flex-shrink:0; }
+.opt:hover { border-color:var(--blue); background:var(--blue-light); }
+.opt:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.opt.selected { border-color:var(--blue); background:var(--blue-light); color:var(--blue-dark); }
+.opt.selected .hint { color:var(--blue); }
+
+/* GRILLE VISUELLE */
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.grid .opt {
+  flex-direction:column; align-items:stretch; justify-content:flex-start;
+  margin:0; padding:14px 10px 13px; gap:2px; text-align:center;
+}
+.grid.g3 { grid-template-columns:repeat(3,1fr); gap:8px; }
+.grid.g3 .opt { padding:12px 6px 12px; }
+.grid .opt svg { width:100%; height:auto; display:block; margin-bottom:8px; }
+.grid .opt img { width:100%; height:auto; display:block; margin-bottom:8px; mix-blend-mode:multiply; }
+.grid .opt .name { font-size:15px; font-weight:700; line-height:1.2; }
+.grid .opt .hint { font-size:13px; }
+/* Vans réalistes : couleurs intégrées au SVG, la sélection passe par la carte */
+
+/* REBOND ASSURANCE */
+#rebond { display:none; margin-top:14px; }
+#rebond.on { display:block; animation:in .35s ease-out; }
+#rebond .card {
+  display:block; margin-top:0;
+  background:linear-gradient(180deg,#e8f2fb 0%,#dceaf7 100%);
+  border-color:#b6d4ec;
+}
+#rebond h3 { font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#0f3f67; }
+#rebond .intro { font-size:14px; color:#2d5a7d; line-height:1.55; margin:8px 0 6px; }
+#rebond .gratuit {
+  display:inline-block; font-size:12.5px; font-weight:700; color:#0f3f67;
+  background:rgba(255,255,255,.75); border:1px solid #b6d4ec;
+  border-radius:100px; padding:5px 11px; margin-bottom:16px;
+}
+@keyframes respire {
+  0%, 100% { transform:none; box-shadow:0 0 0 0 rgba(26,79,126,0); }
+  50%      { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(26,79,126,.10); }
+}
+.respire { animation:respire 1.5s ease-in-out 2; }
+#energie .respire { animation-name:respire-amb; }
+#manut .respire { animation-name:respire-vert; }
+@keyframes respire-amb {
+  0%, 100% { transform:none; box-shadow:0 0 0 0 rgba(176,125,29,0); }
+  50%      { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(176,125,29,.12); }
+}
+@keyframes respire-vert {
+  0%, 100% { transform:none; box-shadow:0 0 0 0 rgba(23,129,74,0); }
+  50%      { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(23,129,74,.12); }
+}
+@media (prefers-reduced-motion:reduce){ .respire { animation:none; } }
+
+#rebond .nbq, #energie .nbq, #manut .nbq {
+  display:inline-block; font-size:12.5px; font-weight:800;
+  border-radius:100px; padding:5px 11px; margin:0 0 16px 6px;
+}
+#rebond .nbq { color:#fff; background:var(--blue); }
+#energie .nbq { color:#fff; background:#b07d1d; }
+#manut .nbq { color:#fff; background:#17814a; }
+#rebond .opt { background:rgba(255,255,255,.9); border-color:#c3dcf0; }
+#rebond .opt:hover, #rebond .opt.selected { background:#fff; border-color:var(--blue); }
+/* Choix multiples : sélection pleine, pour qu'elle ne puisse pas passer inaperçue */
+#rebond .opt.multi.selected { background:var(--blue); border-color:var(--blue); color:#fff; }
+#rebond .opt.multi.selected .hint { color:rgba(255,255,255,.72); }
+#rebond .q > p { color:#0f3f67; }
+#rebond .legal { color:#4a7396; }
+#rebond .legal a { color:#4a7396; }
+#rebond .rebond-ok b { color:#0f3f67; }
+#rebond .assureurs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#rebond .assureurs .opt { margin-bottom:0; padding:12px 12px; font-size:14px; }
+#rebond .assureurs .opt.large { grid-column:1 / -1; }
+#rebond .q { display:none; }
+#rebond .q.on { display:block; animation:in .25s ease-out; }
+#rebond .q > p { font-size:15px; font-weight:700; margin-bottom:10px; }
+#rebond .rebond-ko { color:#a33a12 !important; font-weight:700; }
+#rebond .q .sousq { font-size:13px; font-weight:500; color:var(--muted); margin:-6px 0 10px; }
+#rebond .opt { padding:13px 14px; font-size:15px; }
+#rebond .opt .hint { font-size:12.5px; }
+.rebond-ok { text-align:center; padding:6px 0; }
+.rebond-ok b { display:block; font-size:16px; font-weight:800; margin-bottom:6px; }
+.rebond-ok span { font-size:14px; color:var(--ink2); line-height:1.5; }
+
+/* REBOND MANUTENTION */
+#manut { display:none; margin-top:14px; }
+#manut.on { display:block; animation:in .35s ease-out; }
+#manut .card {
+  display:block; margin-top:0;
+  background:linear-gradient(180deg,#e9f6ed 0%,#dcf0e3 100%);
+  border-color:#b4ddc3;
+}
+#manut h3 { font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#0d4f2c; }
+#manut .intro { font-size:14px; color:#2d6b48; line-height:1.55; margin:8px 0 6px; }
+#manut .gratuit {
+  display:inline-block; font-size:12.5px; font-weight:700; color:#0d4f2c;
+  background:rgba(255,255,255,.75); border:1px solid #b4ddc3;
+  border-radius:100px; padding:5px 11px; margin-bottom:16px;
+}
+#manut .opt { background:rgba(255,255,255,.9); border-color:#c3e4cf; }
+#manut .opt:hover, #manut .opt.selected { background:#fff; border-color:#17814a; }
+#manut .qtitre { font-size:15px; font-weight:700; margin-bottom:10px; color:#0d4f2c; }
+#manut .qsous { font-size:13px; font-weight:500; color:#5c8a70; margin:-6px 0 10px; }
+#manut .matgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#manut .matgrid .opt {
+  margin-bottom:0; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  text-align:center; padding:12px 10px 13px; gap:2px;
+}
+#manut .matgrid .opt svg { width:100%; height:auto; display:block; margin-bottom:6px; }
+#manut .matgrid .opt .nom { font-size:14.5px; font-weight:700; line-height:1.2; }
+#manut .matgrid .opt.large { grid-column:1 / -1; }
+#manut .grille { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#manut .grille .opt { margin-bottom:0; padding:12px; font-size:14px; }
+#manut .fin { text-align:center; padding:6px 0; }
+#manut .fin b { display:block; font-size:16px; font-weight:800; color:#0d4f2c; margin-bottom:6px; }
+#manut .fin span { font-size:14px; color:#2d6b48; line-height:1.5; }
+
+/* REBOND SÉCURITÉ */
+#securite { display:none; margin-top:14px; }
+#securite.on { display:block; animation:in .35s ease-out; }
+#securite .card {
+  display:block; margin-top:0;
+  background:linear-gradient(180deg,#efedf9 0%,#e5e1f5 100%);
+  border-color:#c9c1ea;
+}
+#securite h3 { font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#352a72; }
+#securite .intro { font-size:14px; color:#544a8c; line-height:1.55; margin:8px 0 6px; }
+#securite .gratuit {
+  display:inline-block; font-size:12.5px; font-weight:700; color:#352a72;
+  background:rgba(255,255,255,.75); border:1px solid #c9c1ea;
+  border-radius:100px; padding:5px 11px; margin-bottom:16px;
+}
+#securite .nbq {
+  display:inline-block; font-size:12.5px; font-weight:800; color:#fff; background:#5a4bb0;
+  border-radius:100px; padding:5px 11px; margin:0 0 16px 6px;
+}
+#securite .opt { background:rgba(255,255,255,.9); border-color:#d6d0ef; padding:13px 14px; font-size:15px; }
+#securite .opt:hover, #securite .opt.selected { background:#fff; border-color:#5a4bb0; }
+#securite .q { display:none; }
+#securite .q.on { display:block; animation:in .25s ease-out; }
+#securite .q > p { font-size:15px; font-weight:700; margin-bottom:10px; color:#352a72; }
+#securite .field input { border-color:#d6d0ef; }
+#securite .field input:focus { border-color:#5a4bb0; }
+#securite .btn { background:#5a4bb0; }
+#securite .respire { animation-name:respire-vio; }
+@keyframes respire-vio {
+  0%, 100% { transform:none; box-shadow:0 0 0 0 rgba(90,75,176,0); }
+  50%      { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(90,75,176,.12); }
+}
+.securite-fin { text-align:center; padding:6px 0; }
+.securite-fin b { display:block; font-size:16px; font-weight:800; color:#352a72; margin-bottom:6px; }
+.securite-fin span { font-size:14px; color:#544a8c; line-height:1.5; }
+
+/* REBOND ÉNERGIE */
+#energie { display:none; margin-top:14px; }
+#energie.on { display:block; animation:in .35s ease-out; }
+#energie .card {
+  display:block; margin-top:0;
+  background:linear-gradient(180deg,#fdf4e3 0%,#fbecd4 100%);
+  border-color:#e8cfa3;
+}
+#energie h3 { font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#6b4a12; }
+#energie .intro { font-size:14px; color:#7d5f2c; line-height:1.55; margin:8px 0 6px; }
+#energie .gratuit {
+  display:inline-block; font-size:12.5px; font-weight:700; color:#6b4a12;
+  background:rgba(255,255,255,.75); border:1px solid #e8cfa3;
+  border-radius:100px; padding:5px 11px; margin-bottom:16px;
+}
+#energie .opt { background:rgba(255,255,255,.9); border-color:#eddcbd; }
+#energie .opt:hover, #energie .opt.selected { background:#fff; border-color:#b07d1d; }
+#energie .q { display:none; }
+#energie .q.on { display:block; animation:in .25s ease-out; }
+#energie .q > p { font-size:15px; font-weight:700; margin-bottom:10px; color:#6b4a12; }
+#energie .q .sousq { font-size:13px; font-weight:500; color:#9a7d4a; margin:-6px 0 10px; }
+#energie .recap { background:rgba(255,255,255,.7); border:1px solid #e8cfa3; border-radius:12px; padding:13px 14px; margin-bottom:14px; }
+#energie .recap p { font-size:13.5px; color:#7d5f2c; line-height:1.5; }
+#energie .recap p + p { margin-top:6px; }
+#energie .recap b { color:#6b4a12; }
+#energie .fournisseurs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#energie .fournisseurs .opt { margin-bottom:0; padding:12px; font-size:14px; }
+#energie .fournisseurs .opt.large { grid-column:1 / -1; }
+.energie-fin { text-align:center; padding:6px 0; }
+.energie-fin b { display:block; font-size:16px; font-weight:800; color:#6b4a12; margin-bottom:6px; }
+.energie-fin span { font-size:14px; color:#7d5f2c; line-height:1.5; }
+
+/* FIELDS */
+.field { margin-bottom:14px; }
+.field label { display:block; font-size:13px; font-weight:600; color:var(--ink2); margin-bottom:6px; }
+.field input {
+  width:100%; font-family:inherit; font-size:16px; font-weight:500;
+  padding:14px; border:1.5px solid var(--border); border-radius:12px;
+  background:var(--white); color:var(--ink); transition:border-color .15s;
+}
+.field input::placeholder { color:var(--muted); font-weight:400; }
+.field input:focus { outline:none; border-color:var(--blue); }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:420px){ .row { grid-template-columns:1fr; gap:0; } }
+
+.err {
+  display:none; font-size:13px; font-weight:600; color:#a33a12;
+  background:#fdf3ec; border:1px solid #f3d3bd; border-radius:10px;
+  padding:10px 12px; margin-bottom:12px;
+}
+.err.show { display:block; }
+.err-link {
+  display:block; margin-top:8px; background:none; border:none; padding:0;
+  font-family:inherit; font-size:13px; font-weight:700; color:#a33a12;
+  text-decoration:underline; text-underline-offset:2px; cursor:pointer;
+}
+
+/* BOUTON */
+.btn {
+  width:100%; font-family:inherit; font-size:16px; font-weight:700;
+  padding:16px; border:none; border-radius:12px; cursor:pointer;
+  background:var(--blue); color:#fff; letter-spacing:-.01em; margin-top:4px;
+  transition:background .15s;
+}
+.btn:hover { background:var(--blue-dark); }
+.btn:focus-visible { outline:2px solid var(--blue-dark); outline-offset:2px; }
+.btn:disabled { opacity:.6; cursor:default; }
+
+.legal { font-size:12px; color:var(--muted); text-align:center; line-height:1.5; margin-top:12px; }
+
+/* AIDE SOUS CHAMP */
+.help {
+  display:flex; gap:7px; align-items:flex-start; margin-top:7px;
+  font-size:13px; font-weight:600; color:var(--blue); line-height:1.4;
+}
+.help::before {
+  content:""; flex-shrink:0; width:6px; height:6px; border-radius:50%;
+  background:var(--blue); margin-top:6px;
+}
+/* ERREUR SOUS LE CHAMP */
+.field.ko input { border-color:#c4462a; background:#fffaf7; }
+.field-err { display:none; font-size:13px; font-weight:600; color:#a33a12; margin-top:6px; }
+.field.ko .field-err { display:block; }
+.field label.case {
+  display:flex; align-items:center; gap:12px; margin:10px 0 0; cursor:pointer;
+  border:1.5px solid var(--border); border-radius:12px; padding:12px 14px;
+  font-size:15px; font-weight:500; color:var(--ink); line-height:1.35;
+  transition:border-color .15s, background .15s;
+}
+.case input {
+  appearance:none; -webkit-appearance:none; flex-shrink:0; margin:0; cursor:pointer;
+  width:22px; height:22px; border:2px solid #9aa6b4; border-radius:6px; background:var(--white);
+  display:grid; place-content:center; transition:background .15s, border-color .15s;
+}
+.case input::after {
+  content:""; width:11px; height:6px; margin-top:-3px;
+  border:solid #fff; border-width:0 0 2.5px 2.5px; transform:rotate(-45deg); opacity:0;
+}
+.case input:checked { background:var(--blue); border-color:var(--blue); }
+.case input:checked::after { opacity:1; }
+.case input:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.case:has(input:checked) { border-color:var(--blue); background:var(--blue-light); }
+.field input[readonly] { background:var(--bg); color:var(--ink2); }
+/* BANDEAU APERÇU */
+#apercuBandeau {
+  position:fixed; left:0; right:0; bottom:0; z-index:200;
+  background:#7a3e00; color:#fff; font-size:12.5px; font-weight:700;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom, 0px));
+  letter-spacing:.01em;
+  display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+}
+#apercuFin, #apercuReset {
+  font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+  background:#fff; color:#7a3e00; border:none; border-radius:100px; padding:5px 12px;
+}
+#apercuFin:hover, #apercuReset:hover { background:#ffe9cc; }
+body:has(#apercuBandeau) footer { padding-bottom:56px; }
+
+/* CONSENTEMENT */
+.consent {
+  font-size:12.5px; color:var(--ink2); line-height:1.55;
+  background:var(--blue-light); border:1px solid #d3e0ee;
+  border-radius:11px; padding:11px 13px; margin:14px 0 4px;
+}
+.consent a { color:var(--ink2); text-decoration:underline; text-underline-offset:2px; }
+
+/* HONEYPOT */
+.hp { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+/* FOOTER */
+footer { text-align:center; padding:22px 20px 30px; font-size:12.5px; color:var(--muted); }
+footer a { margin:0 8px; }
+
+/* MERCI */
+#done { text-align:center; }
+#done .check {
+  width:46px; height:46px; border-radius:50%; background:var(--green-light);
+  color:var(--green); display:flex; align-items:center; justify-content:center;
+  font-size:23px; font-weight:800; margin:0 auto 14px;
+}
+#done h2 { margin-bottom:10px; }
+#done p { font-size:15px; color:var(--ink2); line-height:1.55; }
+
+.sms-ok {
+  display:flex; align-items:center; gap:8px; margin-top:10px;
+  font-size:14px; font-weight:700; color:#147a45;
+  background:#e9f6ee; border:1px solid #bfe4cd; border-radius:12px; padding:11px 13px;
+}
+.sms-ok::before {
+  content:"✓"; flex-shrink:0; width:20px; height:20px; border-radius:50%;
+  background:#147a45; color:#fff; font-size:12px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+.legal a { color:var(--ink2); text-decoration:underline; text-underline-offset:2px; }
+#telCard.fait .legal { display:none; }
+
+/* EN-TÊTE DE CONFIRMATION */
+.ok-head { text-align:center; margin:4px 0 4px; }
+.cats-titre { font-size:15px; font-weight:700; margin-bottom:10px; }
+.cats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+.cat {
+  position:relative; text-align:left; font-family:inherit; cursor:pointer;
+  background:var(--white); border:1.5px solid var(--border); border-radius:12px;
+  padding:13px 12px 12px; color:var(--ink); transition:border-color .15s, background .15s;
+}
+.cat[hidden] { display:none; }
+.cat b { display:block; padding-right:22px; font-size:15px; font-weight:800; letter-spacing:-.015em; }
+.cat .d { display:block; font-size:12.5px; color:var(--ink2); line-height:1.35; margin-top:3px; }
+.cat .pt { position:absolute; top:12px; right:11px; width:18px; height:18px; border-radius:50%; border:2px solid #b9c3cf; }
+.cat.on { border-color:var(--blue); background:var(--blue-light); }
+.cat.on .pt { border-color:var(--blue); background:var(--blue); box-shadow:inset 0 0 0 3px #fff; }
+.cat:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+#catsErr { margin:0 0 10px; }
+#catsErr.on { display:block; }
+#telCard .field { margin-top:12px; }
+#telCard.fait .cats .cat:not(.on) { display:none; }
+#telCard.fait .cat { cursor:default; }
+.ok-head .check {
+  width:46px; height:46px; border-radius:50%; background:var(--green-light);
+  color:var(--green); display:flex; align-items:center; justify-content:center;
+  font-size:23px; font-weight:800; margin:0 auto 12px;
+}
+.ok-head h1 { font-size:clamp(21px,5vw,26px); font-weight:800; letter-spacing:-.03em; line-height:1.2; }
+.ok-head p { font-size:15px; color:var(--ink2); line-height:1.55; margin-top:8px; }
+#telCard h2 { font-size:18px; margin-bottom:6px; }
+#telCard .sub { margin-top:0; margin-bottom:16px; }
+.tel-ok { display:none; }
+.tel-ok.on { display:flex; margin-top:0; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Hello<span class="d">devis</span></div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <div class="ok-head">
+    <h1>Profitez d'autres offres exclusives</h1>
+    <p>Utilisez seulement votre numéro pour valider votre demande.</p>
+  </div>
+
+  <!-- ===== CATÉGORIES + TÉLÉPHONE (le numéro sert au rapprochement avec le lead) ===== -->
+  <section class="card active" id="telCard">
+    <p class="cats-titre">Choisissez vos offres</p>
+    <div class="cats" id="cats">
+      <button type="button" class="cat" data-c="assurance"><span class="pt"></span><b>Assurance pro</b><span class="d">Mutuelle, prévoyance, retraite</span></button>
+      <button type="button" class="cat" data-c="securite"><span class="pt"></span><b>Sécurité</b><span class="d">Alarme, vidéosurveillance</span></button>
+      <button type="button" class="cat" data-c="manut"><span class="pt"></span><b>Manutention</b><span class="d">Transpalette, chariot</span></button>
+      <button type="button" class="cat" data-c="energie"><span class="pt"></span><b>Énergie</b><span class="d">Électricité moins chère</span></button>
+    </div>
+    <p class="field-err" id="catsErr">Choisissez au moins une offre.</p>
+    <div class="field" id="telField">
+      <label for="tel">Votre numéro de téléphone</label>
+      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78">
+      <p class="field-err">Indiquez un numéro de téléphone valide.</p>
+    </div>
+    <button type="button" class="btn" id="telBtn">Valider</button>
+    <p class="legal">Le numéro saisi dans le formulaire, pour rattacher ces offres à votre demande. <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">Politique de confidentialité</a></p>
+    <div class="sms-ok tel-ok" id="telOk"></div>
+  </section>
+
+  <!-- ===== REBOND ASSURANCE ===== -->
+  <div id="rebond">
+    <section class="card active">
+      <h3>Avez-vous l'assurance professionnelle la moins chère ?</h3>
+      <p class="intro">Vous n'en êtes pas sûr ? Recevez jusqu'à 3 offres professionnelles pour votre assurance. Quatre questions suffisent, vos coordonnées sont déjà renseignées.</p>
+      <span class="gratuit">Gratuit et sans engagement</span><span class="nbq">4 questions</span>
+
+      <div class="q on" data-q="1">
+        <p>Quel est votre statut professionnel ?</p>
+        <button class="opt" data-a="statut" data-v="Auto-entrepreneur">Auto-entrepreneur<span class="hint">Micro-entreprise</span></button>
+        <button class="opt" data-a="statut" data-v="Gérant TNS">Gérant TNS<span class="hint">EURL, SARL</span></button>
+        <button class="opt" data-a="statut" data-v="Dirigeant salarié">Dirigeant salarié<span class="hint">SAS, SASU</span></button>
+        <button class="opt" data-a="statut" data-v="Profession libérale">Profession libérale<span class="hint">Santé, droit, conseil…</span></button>
+      </div>
+
+      <div class="q" data-q="2">
+        <p>Qu'est-ce qui vous intéresse ?</p>
+        <p class="sousq">Plusieurs choix possibles.</p>
+        <button class="opt multi" data-a="besoins" data-v="Mutuelle santé">Mutuelle santé<span class="hint">Frais de santé</span></button>
+        <button class="opt multi" data-a="besoins" data-v="Prévoyance">Prévoyance<span class="hint">Arrêt de travail, invalidité</span></button>
+        <button class="opt multi" data-a="besoins" data-v="Épargne retraite (PER)">Épargne retraite<span class="hint">PER, réduction d'impôt</span></button>
+        <p class="sousq rebond-ko" id="rebondMsg" style="display:none">Sélectionnez au moins un sujet pour continuer.</p>
+        <button class="btn" type="button" id="rebondNext">Continuer</button>
+      </div>
+
+      <div class="q" data-q="3">
+        <p>Avez-vous déjà une assurance ?</p>
+        <button class="opt" data-a="assure" data-v="Oui">Oui</button>
+        <button class="opt" data-a="assure" data-v="Non">Non</button>
+        <button class="opt" data-a="assure" data-v="Je ne sais pas">Je ne sais pas</button>
+      </div>
+
+      <div class="q" data-q="3b">
+        <p>Quelle est votre assurance actuelle ?</p>
+        <div class="assureurs">
+          <button class="opt" data-a="assureur" data-v="AXA">AXA</button>
+          <button class="opt" data-a="assureur" data-v="Allianz">Allianz</button>
+          <button class="opt" data-a="assureur" data-v="Generali">Generali</button>
+          <button class="opt" data-a="assureur" data-v="Swiss Life">Swiss Life</button>
+          <button class="opt" data-a="assureur" data-v="MMA">MMA</button>
+          <button class="opt" data-a="assureur" data-v="MAAF">MAAF</button>
+          <button class="opt" data-a="assureur" data-v="Groupama">Groupama</button>
+          <button class="opt" data-a="assureur" data-v="Malakoff Humanis">Malakoff Humanis</button>
+          <button class="opt" data-a="assureur" data-v="AG2R La Mondiale">AG2R La Mondiale</button>
+          <button class="opt" data-a="assureur" data-v="Harmonie Mutuelle">Harmonie Mutuelle</button>
+          <button class="opt" data-a="assureur" data-v="April">April</button>
+          <button class="opt" data-a="assureur" data-v="Abeille Assurances">Abeille Assurances</button>
+          <button class="opt" data-a="assureur" data-v="MACSF">MACSF</button>
+          <button class="opt" data-a="assureur" data-v="Alan">Alan</button>
+          <button class="opt large" data-a="assureur" data-v="Autre assureur">Autre assureur</button>
+        </div>
+      </div>
+
+      <div class="q" data-q="4">
+        <p>Quand préférez-vous être rappelé ?</p>
+        <p class="sousq">Du lundi au vendredi.</p>
+        <button class="opt" data-a="creneau" data-v="Matin">Le matin<span class="hint">10 h – 13 h</span></button>
+        <button class="opt" data-a="creneau" data-v="Après-midi">L'après-midi<span class="hint">14 h – 17 h</span></button>
+        <button class="opt" data-a="creneau" data-v="Soirée">En soirée<span class="hint">17 h – 20 h</span></button>
+        <p class="legal">En choisissant un créneau, vous acceptez d'être rappelé par un conseiller en assurance au sujet de cette demande, dans les conditions décrites dans notre <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+      </div>
+
+      <div class="q rebond-ok" data-q="5">
+        <b>C'est noté</b>
+        <span>Un conseiller en assurance vous rappelle au créneau choisi, avec une comparaison adaptée à votre activité.</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== REBOND SÉCURITÉ ===== -->
+  <div id="securite">
+    <section class="card">
+      <h3>Vos locaux sont-ils bien protégés ?</h3>
+      <p class="intro">Alarme ou vidéosurveillance : recevez les devis d'installateurs de votre secteur. Vos coordonnées sont déjà renseignées.</p>
+      <span class="gratuit">Gratuit et sans engagement</span><span class="nbq">2 questions</span>
+
+      <div class="q on" data-q="1">
+        <p>Quel type de local souhaitez-vous sécuriser ?</p>
+        <button class="opt" data-s="local" data-v="Commerce / Magasin">Commerce / Magasin</button>
+        <button class="opt" data-s="local" data-v="Bureau / Cabinet">Bureau / Cabinet</button>
+        <button class="opt" data-s="local" data-v="Entrepôt / Atelier">Entrepôt / Atelier</button>
+        <button class="opt" data-s="local" data-v="Autre type de local">Autre type de local</button>
+      </div>
+
+      <div class="q" data-q="1b">
+        <p>Précisez le type de local</p>
+        <div class="field">
+          <input type="text" id="secLocalAutre" maxlength="80" placeholder="Ex. restaurant, garage…" autocomplete="off">
+          <p class="field-err">Indiquez le type de local pour continuer.</p>
+        </div>
+        <button class="btn" type="button" id="secLocalSuite">Continuer</button>
+      </div>
+
+      <div class="q" data-q="2">
+        <p>Quel est votre besoin ?</p>
+        <button class="opt" data-s="besoin" data-v="Alarme anti intrusion">Alarme anti intrusion</button>
+        <button class="opt" data-s="besoin" data-v="Vidéosurveillance">Vidéosurveillance</button>
+        <button class="opt" data-s="besoin" data-v="Alarme et vidéosurveillance">Alarme et vidéosurveillance</button>
+      </div>
+
+      <div class="q securite-fin" data-q="3">
+        <b>C'est noté</b>
+        <span>Vous recevez par SMS les coordonnées des installateurs sélectionnés pour votre besoin.</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== REBOND MANUTENTION ===== -->
+  <div id="manut">
+    <section class="card">
+      <h3>Remises négociées sur le matériel de manutention pour professionnels</h3>
+      <p class="intro">Transpalette, gerbeur ou chariot élévateur : recevez des propositions de fournisseurs professionnels. Vos coordonnées sont déjà renseignées.</p>
+      <span class="gratuit">Gratuit et sans engagement</span><span class="nbq" id="manutNb">4 questions</span>
+      <div id="manutQ"></div>
+    </section>
+  </div>
+
+  <!-- ===== REBOND ÉNERGIE ===== -->
+  <div id="energie">
+    <section class="card">
+      <h3>Payez-vous votre électricité au meilleur prix ?</h3>
+      <p class="intro">Les tarifs professionnels de l'énergie se renégocient. Quelques questions suffisent pour savoir si vous pouvez faire baisser vos factures.</p>
+      <span class="gratuit">Gratuit et sans engagement</span><span class="nbq">5 questions</span>
+
+      <div class="q on" data-q="1">
+        <p>Vos factures d'énergie sont établies à quel titre ?</p>
+        <button class="opt" data-e="titre" data-v="Professionnel">Au nom de l'entreprise<span class="hint">Contrat pro</span></button>
+        <button class="opt" data-e="titre" data-v="Particulier" data-ko="1">À titre personnel<span class="hint">Contrat particulier</span></button>
+      </div>
+
+      <div class="q" data-q="2">
+        <p>Quel est le montant mensuel de vos factures d'énergie ?</p>
+        <button class="opt" data-e="montant" data-v="Moins de 250 € / mois" data-ko="1">Moins de 250 €</button>
+        <button class="opt" data-e="montant" data-v="250 € à 500 € / mois">250 € à 500 €</button>
+        <button class="opt" data-e="montant" data-v="500 € à 1 000 € / mois">500 € à 1 000 €</button>
+        <button class="opt" data-e="montant" data-v="Plus de 1 000 € / mois">Plus de 1 000 €</button>
+      </div>
+
+      <div class="q" data-q="3">
+        <p>Avez-vous renégocié ou changé vos contrats d'énergie depuis moins de 12 mois ?</p>
+        <button class="opt" data-e="renego" data-v="Oui, depuis moins de 12 mois" data-ko="1">Oui</button>
+        <button class="opt" data-e="renego" data-v="Non">Non</button>
+      </div>
+
+      <div class="q" data-q="3b">
+        <p>Quand votre contrat actuel arrive-t-il à échéance ?</p>
+        <button class="opt" data-e="echeance" data-v="Moins de 12 mois">Dans moins de 12 mois</button>
+        <button class="opt" data-e="echeance" data-v="12 à 24 mois">Dans 12 à 24 mois</button>
+        <button class="opt" data-e="echeance" data-v="Plus de 24 mois">Dans plus de 24 mois</button>
+        <button class="opt" data-e="echeance" data-v="Je ne sais pas">Je ne sais pas</button>
+      </div>
+
+      <div class="q" data-q="4">
+        <p>Quel est votre fournisseur d'électricité ?</p>
+        <div class="fournisseurs">
+          <button class="opt" data-e="fournisseur" data-v="EDF">EDF</button>
+          <button class="opt" data-e="fournisseur" data-v="Engie">Engie</button>
+          <button class="opt" data-e="fournisseur" data-v="TotalEnergies">TotalEnergies</button>
+          <button class="opt" data-e="fournisseur" data-v="Eni">Eni</button>
+          <button class="opt" data-e="fournisseur" data-v="Vattenfall">Vattenfall</button>
+          <button class="opt" data-e="fournisseur" data-v="Octopus Energy">Octopus Energy</button>
+          <button class="opt" data-e="fournisseur" data-v="Ekwateur">Ekwateur</button>
+          <button class="opt" data-e="fournisseur" data-v="Mint Énergie">Mint Énergie</button>
+          <button class="opt" data-e="fournisseur" data-v="Wekiwi">Wekiwi</button>
+          <button class="opt" data-e="fournisseur" data-v="Alterna">Alterna</button>
+          <button class="opt" data-e="fournisseur" data-v="Autre fournisseur">Autre fournisseur</button>
+          <button class="opt" data-e="fournisseur" data-v="Je ne sais pas">Je ne sais pas</button>
+        </div>
+      </div>
+
+      <div class="q" data-q="5">
+        <div class="recap">
+          <p><b>Et ensuite ?</b> Vous recevez par SMS les coordonnées du ou des partenaires sélectionnés pour vous.</p>
+          <p>Ils vous appellent pour un entretien d'environ 15 minutes, le temps de réunir les éléments nécessaires à l'établissement d'un devis personnalisé.</p>
+        </div>
+        <p>Êtes-vous d'accord pour être rappelé ?</p>
+        <button class="opt" data-e="accord" data-v="Oui">Oui, je souhaite être rappelé</button>
+        <button class="opt" data-e="accord" data-v="Non" data-ko="1">Non</button>
+      </div>
+
+      <div class="q energie-fin" data-q="6">
+        <b>C'est noté</b>
+        <span>Le ou les partenaires sélectionnés vous appelleront pour établir votre devis.</span>
+      </div>
+
+      <div class="q energie-fin" data-q="ko">
+        <b>Merci pour vos réponses</b>
+        <span>Au vu de votre situation, une renégociation n'aurait probablement pas d'intérêt aujourd'hui. Nous ne transmettons donc pas votre demande.</span>
+      </div>
+    </section>
+
+</div>
+</main>
+
+<footer>
+  <p style="margin-bottom:8px">Hellodevis — 5 avenue de la République, 75011 Paris — SIRET 798 043 634 00012</p>
+  <a href="https://hellodevis.fr/mentions-legales/" target="_blank" rel="noopener">Mentions légales</a>
+  <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">Politique de confidentialité</a>
+</footer>
+
+<script>
+/* ====== CONFIG ====== */
+var ZAPIER_ASSURANCE   = 'https://hooks.zapier.com/hooks/catch/12217356/4me72ra/';
+var ID_FORM_ASSURANCE  = '7391482056113847';
+var ZAPIER_ENERGIE     = 'https://hooks.zapier.com/hooks/catch/12217356/4mevcxw/';
+var ID_FORM_ENERGIE    = '6204915738260194';
+var ZAPIER_MANUTENTION = 'https://hooks.zapier.com/hooks/catch/12217356/4mcoq2k/';
+var ID_FORM_MANUTENTION= '8153604927381560';
+var ZAPIER_SECURITE    = 'https://hooks.zapier.com/hooks/catch/12217356/41clbaz/';
+var ID_FORM_SECURITE   = '3713979055060968';
+
+var CLE_APERCU = 'hd2026';
+var APERCU = (new URLSearchParams(location.search).get('apercu') === CLE_APERCU);
+
+function makeLeadId(){
+  var d = new Uint8Array(16);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(d);
+  } else {
+    for (var k=0;k<16;k++){ d[k] = Math.floor(Math.random()*256); }
+  }
+  var out = String(1 + (d[0] % 9)); /* pas de zéro en tête */
+  for (var i=1;i<16;i++){ out += String(d[i] % 10); }
+  return out;
+}
+
+/* ====== ATTRIBUTION ====== */
+var P = new URLSearchParams(window.location.search);
+function p(k){ return P.get(k) || ''; }
+
+var tracking = {
+  utm_source:   p('utm_source'),
+  utm_medium:   p('utm_medium'),
+  utm_campaign: p('utm_campaign'),
+  utm_content:  p('utm_content'),
+  utm_term:     p('utm_term'),
+  fbclid:       p('fbclid'),
+  oppref:       p('oppref') || (document.cookie.match(/(?:^|; )__oppref=([^;]*)/) || [])[1] || '',
+  gclid:        p('gclid'),
+  referrer:     document.referrer || ''
+};
+
+/* Canal final : FBA (Meta) / GPT (ChatGPT) / ADW (Google Ads). Le paramètre d'URL fait foi, le referrer sert de filet */
+var META_PLACEMENTS = ['fba','fb','ig','an','th','msg','fbreels','igreels',
+                       'audience_network','messenger','threads','whatsapp','wa'];
+tracking.canal = (function(){
+  var src = tracking.utm_source.toLowerCase();
+  if (src) {
+    if (src === 'gpt' || src.indexOf('chatgpt') > -1 || src.indexOf('openai') > -1) return 'GPT';
+    if (src === 'adw' || src === 'gads' || src.indexOf('google') > -1 || src.indexOf('adwords') > -1) return 'ADW';
+    if (META_PLACEMENTS.indexOf(src) > -1 ||
+        src.indexOf('facebook') > -1 || src.indexOf('instagram') > -1 || src.indexOf('meta') > -1 ||
+        src.indexOf('audience') > -1 || src.indexOf('threads') > -1) return 'FBA';
+  }
+  if (p('oppref')) return 'GPT';          /* identifiant de clic ChatGPT Ads */
+  if (tracking.fbclid) return 'FBA';
+  if (tracking.gclid) return 'ADW';       /* identifiant de clic Google Ads */
+  var r = tracking.referrer.toLowerCase();
+  if (r.indexOf('chatgpt.com') > -1 || r.indexOf('openai.com') > -1) return 'GPT';
+  if (r.indexOf('facebook.com') > -1 || r.indexOf('instagram.com') > -1) return 'FBA';
+  if (r.indexOf('google.') > -1) return 'ADW';   /* Google naturel : regroupé avec Google Ads pour la modération */
+  return 'FBA';   /* source non identifiée (direct, autre site, utm inconnu) : FBA, seuls FBA / GPT / ADW existent */
+})();
+
+
+/* ====== ORIGINE : formulaire instantané d'où vient le prospect ====== */
+var VERTICALE    = (p('v') || '').toLowerCase().trim();
+var FORM_ORIGINE = p('id_form');
+
+/* Catégorie à ne pas proposer selon la verticale d'origine.
+   Véhicule (voit / uti) : aucune catégorie véhicule sur cette page, rien à masquer. */
+var MASQUE_PAR_VERTICALE = {
+  assu: ['assurance'], assurance: ['assurance'],
+  secu: ['securite'], securite: ['securite'],
+  solaire: ['energie'], energie: ['energie'],
+  manut: ['manut'], manutention: ['manut']
+};
+var MASQUE = p('masquer')
+  ? p('masquer').toLowerCase().split(',').map(function(s){ return s.trim(); })
+  : (MASQUE_PAR_VERTICALE[VERTICALE] || []);
+
+/* Ordre d'affichage : la première catégorie permise s'ouvre, les autres après elle. */
+var ORDRE = ['assurance', 'securite', 'manut', 'energie'];
+var OUVRIR = {
+  assurance: function(){ window.afficherRebond(); },
+  securite:  function(){ window.afficherSecurite(); },
+  manut:     function(){ window.afficherManut(); },
+  energie:   function(){ window.afficherEnergie(); }
+};
+var PERMISES = ORDRE.filter(function(c){ return MASQUE.indexOf(c) === -1; });
+/* Seules les offres cochées s'ouvrent, toutes ensemble, une fois le numéro validé. */
+var CHOISIES = [];
+function afficherSuite(){}
+
+var answers = { telephone: '' };
+
+propriete('canal', tracking.canal);
+propriete('verticale_origine', VERTICALE || '(aucune)');
+loadTrackers();
+pister('typ_fi_vue', { verticale: VERTICALE, id_form: FORM_ORIGINE });
+
+/* ====== TÉLÉPHONE ====== */
+function telNormaliser(v){
+  var d = String(v || '').replace(/[^0-9+]/g, '');
+  if (d.indexOf('+33') === 0)      d = '0' + d.slice(3);
+  else if (d.indexOf('0033') === 0) d = '0' + d.slice(4);
+  else if (d.indexOf('33') === 0 && d.length >= 11) d = '0' + d.slice(2);
+  d = d.replace(/\D/g, '');
+  if (/^[1-79][0-9]{8}$/.test(d)) d = '0' + d;      /* saisi sans le 0 */
+  return d.slice(0, 10);
+}
+function telAfficher(d){ return d.replace(/(\d{2})(?=\d)/g, '$1 ').trim(); }
+function telValide(n){ return /^0[1-79][0-9]{8}$/.test(n); }
+
+(function(){
+  var champ = document.getElementById('tel');
+  var bloc = document.getElementById('telField');
+  var btn = document.getElementById('telBtn');
+  if (APERCU) champ.value = '06 12 34 56 78';
+
+  /* Catégories : celles de la verticale d'origine sont retirées, les autres cochées d'office */
+  var cats = document.querySelectorAll('#cats .cat');
+  for (var i = 0; i < cats.length; i++){
+    var c = cats[i].getAttribute('data-c');
+    if (PERMISES.indexOf(c) === -1){ cats[i].hidden = true; continue; }
+    cats[i].classList.add('on');
+    cats[i].addEventListener('click', function(){
+      if (document.getElementById('telCard').classList.contains('fait')) return;
+      this.classList.toggle('on');
+      document.getElementById('catsErr').classList.remove('on');
+    });
+  }
+
+  function valider(){
+    CHOISIES = [];
+    var on = document.querySelectorAll('#cats .cat.on');
+    for (var i = 0; i < on.length; i++) CHOISIES.push(on[i].getAttribute('data-c'));
+    if (!CHOISIES.length){ document.getElementById('catsErr').classList.add('on'); pister('typ_fi_aucune_offre'); return; }
+    var n = telNormaliser(champ.value);
+    if (!telValide(n)){ bloc.classList.add('ko'); champ.focus(); pister('typ_fi_tel_invalide'); return; }
+    bloc.classList.remove('ko');
+    answers.telephone = telAfficher(n);
+    answers.telephone_e164 = '+33' + n.slice(1);
+    champ.readOnly = true;
+    btn.hidden = true;
+    document.getElementById('telCard').classList.add('fait');
+    var ok = document.getElementById('telOk');
+    ok.textContent = 'Numéro confirmé : ' + answers.telephone;
+    ok.classList.add('on');
+    pister('typ_fi_tel_ok', { verticale: VERTICALE, offres: CHOISIES.join(',') });
+    setTimeout(function(){
+      for (var i = 0; i < ORDRE.length; i++) if (CHOISIES.indexOf(ORDRE[i]) > -1) OUVRIR[ORDRE[i]]();
+    }, 200);
+  }
+  btn.addEventListener('click', valider);
+  champ.addEventListener('input', function(){ bloc.classList.remove('ko'); });
+  champ.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); valider(); } });
+})();
+
+/* ====== REBOND ASSURANCE ======
+   Les coordonnées déjà saisies sont reprises : le prospect ne retape rien. */
+(function(){
+  var bloc = document.getElementById('rebond');
+  var rep2 = { statut:'', besoins:[], assure:'', assureur:'', creneau:'' };
+  var envoye = false;
+
+  var REB = { 1:'rebond_1_statut', 2:'rebond_2_besoins', 3:'rebond_3_assurance',
+              '3b':'rebond_3b_assureur', 4:'rebond_4_creneau', 5:'rebond_5_envoye' };
+  function voir(n){
+    var qs = bloc.querySelectorAll('.q');
+    for (var i=0;i<qs.length;i++) qs[i].classList.toggle('on', qs[i].getAttribute('data-q') === String(n));
+    if (REB[n]) pister(REB[n]);
+  }
+
+  var opts = bloc.querySelectorAll('.opt[data-a]');
+  for (var i=0;i<opts.length;i++){
+    opts[i].addEventListener('click', function(){
+      var champ = this.getAttribute('data-a'), v = this.getAttribute('data-v');
+      if (this.classList.contains('multi')){
+        var k = rep2.besoins.indexOf(v);
+        if (k > -1) { rep2.besoins.splice(k,1); this.classList.remove('selected'); }
+        else { rep2.besoins.push(v); this.classList.add('selected'); }
+        majBoutonBesoins();
+        return;
+      }
+      var sib = this.parentNode.querySelectorAll('.opt');
+      for (var j=0;j<sib.length;j++) sib[j].classList.remove('selected');
+      this.classList.add('selected');
+      rep2[champ] = v;
+      if (champ === 'statut')  setTimeout(function(){ voir(2); }, 180);
+      if (champ === 'assure')  setTimeout(function(){ voir(v === 'Oui' ? '3b' : 4); }, 180);
+      if (champ === 'assureur')setTimeout(function(){ voir(4); }, 180);
+      if (champ === 'creneau') setTimeout(envoyerAssurance, 180);
+    });
+  }
+
+  function majBoutonBesoins(){
+    var b = document.getElementById('rebondNext');
+    var n = rep2.besoins.length;
+    b.textContent = n ? 'Continuer (' + n + (n > 1 ? ' choix sélectionnés)' : ' choix sélectionné)') : 'Continuer';
+    if (n) document.getElementById('rebondMsg').style.display = 'none';
+  }
+
+  document.getElementById('rebondNext').addEventListener('click', function(){
+    if (!rep2.besoins.length){
+      /* ne jamais rester muet : le clic sans sélection expliquait la perte sur cette étape */
+      document.getElementById('rebondMsg').style.display = 'block';
+      respirer(document.getElementById('rebond'));
+      pister('rebond_besoins_vide');
+      return;
+    }
+    voir(3);
+  });
+
+  function envoyerAssurance(){
+    if (envoye) return;
+    envoye = true;
+    voir(5);
+    var leadId2 = makeLeadId();
+    var payload = {
+      id_form: ID_FORM_ASSURANCE,
+      lead_id: leadId2,
+      lead_parent: '',
+      origine: 'TYP formulaire instantané',
+      id_form_origine: FORM_ORIGINE,
+      verticale_origine: VERTICALE,
+      statut: rep2.statut,
+      besoins: rep2.besoins.join(', '),
+      assurance_actuelle: rep2.assure,
+      assureur_actuel: rep2.assureur,
+      creneau_rappel: rep2.creneau,
+      prenom: answers.prenom || '',
+      nom: answers.nom || '',
+      email: answers.email || '',
+      telephone: answers.telephone || '',
+      entreprise: answers.entreprise || '',
+      code_postal: answers.code_postal || '',
+      canal: 'TYP_' + tracking.canal,
+      source: 'TYP_' + tracking.canal,
+      formulaire: 'Rebond Assurance Pro',
+      date: new Date().toISOString(),
+      page_url: window.location.href
+    };
+    if (ZAPIER_ASSURANCE && !APERCU){
+      fetch(ZAPIER_ASSURANCE, {
+        method:'POST', mode:'no-cors',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    }
+    propriete('rebond', 'assurance_envoye');
+    pister('rebond_5_envoye', { statut: rep2.statut, besoins: rep2.besoins.join(', ') });
+
+    /* L'assurance est prise : on propose alors les deux autres, l'une après l'autre. */
+    setTimeout(function(){
+      afficherSuite();
+    }, 250);
+  }
+
+  window.afficherRebond = function(){
+    if (bloc.classList.contains('on')) return;
+    bloc.classList.add('on');
+    compter(bloc.querySelector('.nbq'), 4, ' questions');
+    setTimeout(function(){ respirer(bloc); }, 500);
+    pister(REB[1]);
+  };
+})();
+
+/* ====== ANIMATIONS DES BLOCS DE REBOND ====== */
+function respirer(bloc){
+  var b = bloc.querySelector('.q.on .opt, .matgrid .opt, .opt');
+  if (!b) return;
+  b.classList.remove('respire');
+  void b.offsetWidth;                 /* force le redémarrage de l'animation */
+  b.classList.add('respire');
+}
+function compter(el, cible, suffixe){
+  if (!el) return;
+  var n = 0, pas = Math.max(1, Math.round(cible / 12));
+  var t = setInterval(function(){
+    n += pas;
+    if (n >= cible){ n = cible; clearInterval(t); }
+    el.textContent = n + suffixe;
+  }, 40);
+}
+
+/* ====== REBOND MANUTENTION ======
+   Les réponses non commercialisables (manuel, courte durée, chantier BTP,
+   télescopique, nacelle, délai > 3 mois) ne sont tout simplement pas proposées. */
+(function(){
+  var bloc = document.getElementById('manut');
+  var zone = document.getElementById('manutQ');
+
+  var CAP5 = ['Moins de 1 t','1 à 1,5 t','1,5 à 2 t','2 à 2,5 t','Plus de 2,5 t'];
+  var Q = {
+    materiel: { t:'Quel matériel recherchez-vous ?', o:['Transpalette électrique','Gerbeur électrique','Chariot élévateur'] },
+    type_chariot: { t:'Quel type de chariot élévateur ?', o:['Chariot élévateur frontal','Chariot élévateur latéral','Chariot à mât rétractable'] },
+    capacite_tp: { t:'Quelle capacité de levage ?', o:CAP5, g:1 },
+    capacite_ch: { t:'Quelle capacité de levage ?', o:['Moins de 2 t','2 à 3 t','3 à 4 t','4 à 5 t','5 à 6 t','Plus de 6 t'], g:1 },
+    hauteur_g:   { t:'Quelle hauteur de levage ?', o:['Moins de 2 m','2 à 3 m','3 à 4 m','Plus de 4 m'], g:1 },
+    hauteur_ch:  { t:'Quelle hauteur de levage ?', o:['Moins de 3 m','3 à 4 m','4 à 5 m','5 à 6 m','Plus de 6 m'], g:1 },
+    mode:  { t:'Vous envisagez :', o:['Achat neuf','Achat reconditionné état neuf','Achat d\'occasion','Location'] },
+    duree: { t:'Pour quelle durée de location ?', s:'À partir d\'un mois.', o:['1 à 3 mois','3 à 6 mois','6 mois et plus'] },
+    delai: { t:'Sous quel délai souhaitez-vous vous équiper ?', o:['Immédiat','Dans les 3 mois'] }
+  };
+  var FLUX = {
+    'Transpalette électrique': ['capacite_tp','mode','delai'],
+    'Gerbeur électrique':      ['capacite_tp','hauteur_g','mode','delai'],
+    'Chariot élévateur':       ['type_chariot','capacite_ch','hauteur_ch','mode','delai']
+  };
+
+  var IMG = {
+    'Transpalette électrique': '<svg viewBox="0 0 200 112" aria-hidden="true" focusable="false"><ellipse cx="100" cy="100" rx="78" ry="4.5" fill="#0b1118" fill-opacity=".09"/><rect x="22" y="70" width="112" height="6" rx="2" fill="#99a5b3"/><rect x="16" y="80" width="118" height="7" rx="2.5" fill="#b3bdc9"/><path d="M134,34 h32 a8,8 0 0 1 8,8 v45 a4,4 0 0 1 -4,4 h-36 z" fill="#d7dfe9" stroke="#9aa5b2" stroke-width="1"/><rect x="139" y="40" width="26" height="12" rx="3" fill="#2c3a4b"/><rect x="139" y="58" width="26" height="22" rx="3" fill="#c2cbd6"/><path d="M166,40 L184,16" stroke="#2c3a4b" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="174" y="8" width="20" height="8" rx="4" fill="#2c3a4b" transform="rotate(-18 184 12)"/><circle cx="28" cy="92" r="6" fill="#222a33"/><circle cx="28" cy="92" r="2.4" fill="#aab4c0"/><circle cx="150" cy="92" r="10" fill="#222a33"/><circle cx="150" cy="92" r="4" fill="#aab4c0"/></svg>',
+    'Gerbeur électrique': '<svg viewBox="0 0 200 112" aria-hidden="true" focusable="false"><ellipse cx="100" cy="100" rx="78" ry="4.5" fill="#0b1118" fill-opacity=".09"/><rect x="56" y="10" width="7" height="82" rx="2" fill="#aab4c0"/><rect x="65" y="16" width="6" height="76" rx="2" fill="#8d99a7"/><rect x="46" y="48" width="12" height="18" rx="2" fill="#2c3a4b"/><rect x="12" y="58" width="40" height="6" rx="2" fill="#b3bdc9"/><rect x="12" y="66" width="36" height="5" rx="2" fill="#99a5b3"/><path d="M71,42 h52 a9,9 0 0 1 9,9 v36 a4,4 0 0 1 -4,4 H71 z" fill="#d7dfe9" stroke="#9aa5b2" stroke-width="1"/><rect x="98" y="48" width="28" height="12" rx="3" fill="#2c3a4b"/><rect x="76" y="48" width="18" height="30" rx="3" fill="#c2cbd6"/><path d="M128,48 L148,24" stroke="#2c3a4b" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="138" y="16" width="20" height="8" rx="4" fill="#2c3a4b" transform="rotate(-18 148 20)"/><circle cx="22" cy="92" r="5.5" fill="#222a33"/><circle cx="22" cy="92" r="2.2" fill="#aab4c0"/><circle cx="104" cy="92" r="10" fill="#222a33"/><circle cx="104" cy="92" r="4" fill="#aab4c0"/></svg>',
+    'Chariot élévateur': '<svg viewBox="0 0 200 112" aria-hidden="true" focusable="false"><ellipse cx="100" cy="100" rx="78" ry="4.5" fill="#0b1118" fill-opacity=".09"/><rect x="44" y="8" width="8" height="84" rx="2" fill="#aab4c0"/><rect x="54" y="14" width="7" height="78" rx="2" fill="#8d99a7"/><rect x="36" y="56" width="12" height="20" rx="2" fill="#2c3a4b"/><rect x="8" y="70" width="34" height="6" rx="2" fill="#b3bdc9"/><path d="M62,46 h74 a14,14 0 0 1 14,14 v24 a4,4 0 0 1 -4,4 H62 z" fill="#d7dfe9" stroke="#9aa5b2" stroke-width="1"/><path d="M136,46 h2 a14,14 0 0 1 12,14 v24 a4,4 0 0 1 -4,4 h-10 z" fill="#c2cbd6"/><rect x="62" y="12" width="6" height="36" rx="2" fill="#9aa5b2"/><rect x="126" y="12" width="6" height="36" rx="2" fill="#9aa5b2"/><rect x="58" y="6" width="78" height="7" rx="3" fill="#aab4c0"/><path d="M92,46 v-18 h18 a4,4 0 0 1 4,4 v14 z" fill="#2c3a4b"/><rect x="70" y="52" width="22" height="14" rx="3" fill="#2c3a4b"/><circle cx="80" cy="88" r="14" fill="#222a33"/><circle cx="80" cy="88" r="5.5" fill="#aab4c0"/><circle cx="140" cy="90" r="10" fill="#222a33"/><circle cx="140" cy="90" r="4" fill="#aab4c0"/></svg>'
+  };
+
+  var rep3 = {}, file = ['materiel'], pos = 0, envoye = false;
+
+  function poser(id){
+    var q = Q[id];
+    zone.innerHTML = '';
+    var h = document.createElement('p'); h.className = 'qtitre'; h.textContent = q.t; zone.appendChild(h);
+    if (q.s){ var sp = document.createElement('p'); sp.className = 'qsous'; sp.textContent = q.s; zone.appendChild(sp); }
+    var box = zone, illus = (id === 'materiel');
+    if (q.g || illus){
+      box = document.createElement('div');
+      box.className = illus ? 'matgrid' : 'grille';
+      zone.appendChild(box);
+    }
+    for (var i = 0; i < q.o.length; i++){
+      (function(v, k){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt';
+        if (illus){
+          if (k === q.o.length - 1) b.classList.add('large');
+          b.innerHTML = (IMG[v] || '') + '<span class="nom"></span>';
+          b.querySelector('.nom').textContent = v;
+        } else {
+          b.textContent = v;
+        }
+        b.addEventListener('click', function(){ repondre(id, v); });
+        box.appendChild(b);
+      })(q.o[i], i);
+    }
+    var nb = document.getElementById('manutNb');
+    if (nb) nb.textContent = (file.length > 1)
+      ? 'Question ' + (pos + 1) + ' sur ' + file.length
+      : '4 à 6 questions';
+    pister('manut_' + id);
+  }
+
+  function repondre(id, v){
+    rep3[id] = v;
+    if (id === 'materiel') file = ['materiel'].concat(FLUX[v]);
+    if (id === 'mode' && v === 'Location') file.splice(pos + 1, 0, 'duree');
+    pos++;
+    if (pos >= file.length) { setTimeout(envoyerManut, 180); return; }
+    var suivant = file[pos];
+    setTimeout(function(){ poser(suivant); }, 180);
+  }
+
+  function envoyerManut(){
+    if (envoye) return;
+    envoye = true;
+    zone.innerHTML = '<div class="fin"><b>C\'est noté</b><span>Vous recevez par SMS les coordonnées des fournisseurs sélectionnés pour votre besoin.</span></div>';
+    var payload = {
+      id_form: ID_FORM_MANUTENTION,
+      lead_id: makeLeadId(),
+      lead_parent: '',
+      origine: 'TYP formulaire instantané',
+      id_form_origine: FORM_ORIGINE,
+      verticale_origine: VERTICALE,
+      materiel: rep3.materiel || '',
+      type_chariot: rep3.type_chariot || '',
+      capacite_levage: rep3.capacite_tp || rep3.capacite_ch || '',
+      hauteur_levage: rep3.hauteur_g || rep3.hauteur_ch || '',
+      mode_acquisition: rep3.mode || '',
+      duree_location: rep3.duree || '',
+      delai: rep3.delai || '',
+      prenom: answers.prenom || '',
+      nom: answers.nom || '',
+      email: answers.email || '',
+      telephone: answers.telephone || '',
+      entreprise: answers.entreprise || '',
+      code_postal: answers.code_postal || '',
+      canal: 'TYP_' + tracking.canal,
+      source: 'TYP_' + tracking.canal,
+      formulaire: 'Rebond Manutention',
+      date: new Date().toISOString(),
+      page_url: window.location.href
+    };
+    if (ZAPIER_MANUTENTION && !APERCU){
+      fetch(ZAPIER_MANUTENTION, { method:'POST', mode:'no-cors',
+        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+    }
+    propriete('rebond_manutention', 'envoye');
+    pister('manut_envoye', { materiel: rep3.materiel || '' });
+    setTimeout(afficherSuite, 250);
+  }
+
+  window.afficherManut = function(){
+    if (bloc.classList.contains('on')) return;
+    bloc.classList.add('on');
+    poser('materiel');
+    var nb = document.getElementById('manutNb');
+    if (nb) { nb.textContent = '0 à 6 questions'; compter(nb, 4, ' à 6 questions'); }
+    setTimeout(function(){ respirer(bloc); }, 500);
+  };
+})();
+
+/* ====== REBOND SÉCURITÉ ====== */
+(function(){
+  var bloc = document.getElementById('securite');
+  var r = { local:'', precision:'', besoin:'' }, envoye = false;
+  var EV = { 1:'securite_1_local', '1b':'securite_1b_precision', 2:'securite_2_besoin', 3:'securite_envoye' };
+  function voir(n){
+    var qs = bloc.querySelectorAll('.q');
+    for (var i=0;i<qs.length;i++) qs[i].classList.toggle('on', qs[i].getAttribute('data-q') === String(n));
+    if (EV[n] && n !== 3) pister(EV[n]);
+  }
+  var opts = bloc.querySelectorAll('.opt[data-s]');
+  for (var i=0;i<opts.length;i++){
+    opts[i].addEventListener('click', function(){
+      var champ = this.getAttribute('data-s'), v = this.getAttribute('data-v');
+      var sib = this.parentNode.querySelectorAll('.opt');
+      for (var j=0;j<sib.length;j++) sib[j].classList.remove('selected');
+      this.classList.add('selected');
+      r[champ] = v;
+      if (champ === 'local'){
+        r.precision = '';
+        var autre = (v === 'Autre type de local');
+        setTimeout(function(){
+          voir(autre ? '1b' : 2);
+          if (autre) document.getElementById('secLocalAutre').focus();
+        }, 180);
+      }
+      if (champ === 'besoin') setTimeout(envoyerSecurite, 180);
+    });
+  }
+  var champAutre = document.getElementById('secLocalAutre');
+  document.getElementById('secLocalSuite').addEventListener('click', function(){
+    var v = champAutre.value.trim();
+    champAutre.parentNode.classList.toggle('ko', !v);
+    if (!v){ champAutre.focus(); return; }
+    r.precision = v;
+    voir(2);
+  });
+  champAutre.addEventListener('input', function(){ if (this.value.trim()) this.parentNode.classList.remove('ko'); });
+  champAutre.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); document.getElementById('secLocalSuite').click(); }
+  });
+
+  function envoyerSecurite(){
+    if (envoye) return;
+    envoye = true;
+    voir(3);
+    var payload = {
+      id_form: ID_FORM_SECURITE,
+      lead_id: makeLeadId(),
+      lead_parent: '',
+      origine: 'TYP formulaire instantané',
+      id_form_origine: FORM_ORIGINE,
+      verticale_origine: VERTICALE,
+      type_local: r.precision || r.local,   /* « Autre » : la réponse libre remplace le libellé */
+      besoin: r.besoin,
+      prenom: answers.prenom || '',
+      nom: answers.nom || '',
+      email: answers.email || '',
+      telephone: answers.telephone || '',
+      entreprise: answers.entreprise || '',
+      code_postal: answers.code_postal || '',
+      canal: 'TYP_' + tracking.canal,
+      source: 'TYP_' + tracking.canal,
+      formulaire: 'Rebond Sécurité',
+      date: new Date().toISOString(),
+      page_url: window.location.href
+    };
+    if (ZAPIER_SECURITE && !APERCU){
+      fetch(ZAPIER_SECURITE, { method:'POST', mode:'no-cors',
+        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+    }
+    propriete('rebond_securite', 'envoye');
+    pister('securite_envoye', { type_local: r.local, besoin: r.besoin });
+    setTimeout(afficherSuite, 250);
+  }
+  window.afficherSecurite = function(){
+    if (bloc.classList.contains('on')) return;
+    bloc.classList.add('on');
+    compter(bloc.querySelector('.nbq'), 2, ' questions');
+    setTimeout(function(){ respirer(bloc); }, 500);
+    pister(EV[1]);
+  };
+})();
+
+/* ====== REBOND ÉNERGIE ====== */
+(function(){
+  var bloc = document.getElementById('energie');
+  var r = { titre:'', montant:'', renego:'', echeance:'', fournisseur:'', accord:'' };
+  var ko = '', envoye = false;
+  var EV = { 1:'energie_1_titre', 2:'energie_2_montant', 3:'energie_3_renego',
+             '3b':'energie_3b_echeance', 4:'energie_4_fournisseur', 5:'energie_5_accord',
+             6:'energie_6_envoye', ko:'energie_ko' };
+
+  function voir(n){
+    var qs = bloc.querySelectorAll('.q');
+    for (var i=0;i<qs.length;i++) qs[i].classList.toggle('on', qs[i].getAttribute('data-q') === String(n));
+    if (EV[n]) pister(EV[n]);
+  }
+
+  var suite = { titre:2, montant:3, renego:null, echeance:4, fournisseur:5, accord:null };
+
+  var opts = bloc.querySelectorAll('.opt[data-e]');
+  for (var i=0;i<opts.length;i++){
+    opts[i].addEventListener('click', function(){
+      var champ = this.getAttribute('data-e'), v = this.getAttribute('data-v');
+      var sib = this.parentNode.querySelectorAll('.opt');
+      for (var j=0;j<sib.length;j++) sib[j].classList.remove('selected');
+      this.classList.add('selected');
+      r[champ] = v;
+
+      if (this.getAttribute('data-ko')){        /* réponse disqualifiante */
+        ko = champ + ' : ' + v;
+        setTimeout(function(){ envoyerEnergie(false); }, 200);
+        return;
+      }
+      var n = suite[champ];
+      if (champ === 'renego')  n = 4;           /* "Non" -> échéance */
+      if (champ === 'renego' && v === 'Non') n = '3b';
+      if (champ === 'accord')  { setTimeout(function(){ envoyerEnergie(true); }, 200); return; }
+      setTimeout(function(){ voir(n); }, 180);
+    });
+  }
+
+  function envoyerEnergie(eligible){
+    if (envoye) return;
+    envoye = true;
+    voir(eligible ? 6 : 'ko');
+    var payload = {
+      id_form: ID_FORM_ENERGIE,
+      lead_id: makeLeadId(),
+      lead_parent: '',
+      origine: 'TYP formulaire instantané',
+      id_form_origine: FORM_ORIGINE,
+      verticale_origine: VERTICALE,
+      eligible: eligible ? 'oui' : 'non',
+      motif_ko: ko,
+      titre_facture: r.titre,
+      montant_mensuel: r.montant,
+      renegocie_12_mois: r.renego,
+      echeance_contrat: r.echeance,
+      fournisseur_actuel: r.fournisseur,
+      accord_rappel: r.accord,
+      prenom: answers.prenom || '',
+      nom: answers.nom || '',
+      email: answers.email || '',
+      telephone: answers.telephone || '',
+      entreprise: answers.entreprise || '',
+      code_postal: answers.code_postal || '',
+      canal: 'TYP_' + tracking.canal,
+      source: 'TYP_' + tracking.canal,
+      formulaire: 'Rebond Énergie',
+      date: new Date().toISOString(),
+      page_url: window.location.href
+    };
+    if (ZAPIER_ENERGIE && eligible && !APERCU){
+      fetch(ZAPIER_ENERGIE, { method:'POST', mode:'no-cors',
+        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+    }
+    propriete('rebond_energie', eligible ? 'envoye' : 'ko');
+    setTimeout(afficherSuite, 250);
+  }
+
+  window.afficherEnergie = function(){
+    if (bloc.classList.contains('on')) return;
+    bloc.classList.add('on');
+    compter(bloc.querySelector('.nbq'), 5, ' questions');
+    setTimeout(function(){ respirer(bloc); }, 500);
+    pister(EV[1]);
+  };
+})();
+
+/* ====== BANDEAU APERÇU ====== */
+if (APERCU){
+  var b = document.createElement('div');
+  b.id = 'apercuBandeau';
+  b.textContent = 'APERÇU — aucun envoi · verticale : ' + (VERTICALE || 'aucune') + ' · masqué : ' + (MASQUE.join(', ') || 'rien');
+  document.body.appendChild(b);
+}
+</script>
+</body>
+</html>
