@@ -488,6 +488,17 @@ footer a { margin:0 8px; }
 .legal a { color:var(--ink2); text-decoration:underline; text-underline-offset:2px; }
 #telCard.fait .legal { display:none; }
 
+.telrow { display:flex; gap:8px; align-items:stretch; }
+.telrow input { flex:1; min-width:0; }
+.btn-sms {
+  flex-shrink:0; font-family:inherit; font-size:14px; font-weight:700;
+  padding:0 14px; border-radius:12px; cursor:pointer; white-space:nowrap;
+  background:var(--blue); color:#fff; border:1.5px solid var(--blue);
+  transition:background .15s, opacity .15s;
+}
+.btn-sms:hover:not(:disabled) { background:var(--blue-dark); border-color:var(--blue-dark); }
+.btn-sms:disabled { opacity:.5; cursor:default; }
+
 /* EN-TÊTE DE CONFIRMATION */
 .ok-head { text-align:center; margin:4px 0 4px; }
 .cats-titre { font-size:15px; font-weight:700; margin-bottom:10px; }
@@ -520,6 +531,13 @@ footer a { margin:0 8px; }
 #telCard .sub { margin-top:0; margin-bottom:16px; }
 .tel-ok { display:none; }
 .tel-ok.on { display:flex; margin-top:0; }
+#telCard { position:sticky; top:0; z-index:50; padding:16px 18px; }
+#telCard .field { margin-bottom:0; }
+#telCard .legal { text-align:left; margin-top:8px; }
+#telCard.attente { border-color:#c4462a; box-shadow:0 0 0 4px rgba(196,70,42,.12); }
+#telCard.fait { position:static; }
+#telCard.fait .field, #telCard.fait .legal { display:none; }
+.telrow .btn-sms { padding:0 18px; }
 
 </style>
 </head>
@@ -539,21 +557,15 @@ footer a { margin:0 8px; }
 
   <!-- ===== CATÉGORIES + TÉLÉPHONE (le numéro sert au rapprochement avec le lead) ===== -->
   <section class="card active" id="telCard">
-    <p class="cats-titre">Choisissez vos offres</p>
-    <div class="cats" id="cats">
-      <button type="button" class="cat" data-c="assurance"><span class="pt"></span><b>Assurance pro</b><span class="d">Mutuelle, prévoyance, retraite</span></button>
-      <button type="button" class="cat" data-c="securite"><span class="pt"></span><b>Sécurité</b><span class="d">Alarme, vidéosurveillance</span></button>
-      <button type="button" class="cat" data-c="manut"><span class="pt"></span><b>Manutention</b><span class="d">Transpalette, chariot</span></button>
-      <button type="button" class="cat" data-c="energie"><span class="pt"></span><b>Énergie</b><span class="d">Électricité moins chère</span></button>
-    </div>
-    <p class="field-err" id="catsErr">Choisissez au moins une offre.</p>
     <div class="field" id="telField">
       <label for="tel">Votre numéro de téléphone</label>
-      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78">
-      <p class="field-err">Indiquez un numéro de téléphone valide.</p>
+      <div class="telrow">
+        <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78">
+        <button type="button" class="btn-sms" id="telBtn">Valider</button>
+      </div>
+      <p class="field-err" id="telErr">Indiquez un numéro de téléphone valide.</p>
     </div>
-    <button type="button" class="btn" id="telBtn">Valider</button>
-    <p class="legal">Le numéro saisi dans le formulaire, pour rattacher ces offres à votre demande. <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">Politique de confidentialité</a></p>
+    <p class="legal">Celui saisi dans le formulaire : il valide toutes les demandes ci-dessous. <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">Politique de confidentialité</a></p>
     <div class="sms-ok tel-ok" id="telOk"></div>
   </section>
 
@@ -847,9 +859,31 @@ var OUVRIR = {
   energie:   function(){ window.afficherEnergie(); }
 };
 var PERMISES = ORDRE.filter(function(c){ return MASQUE.indexOf(c) === -1; });
-/* Seules les offres cochées s'ouvrent, toutes ensemble, une fois le numéro validé. */
-var CHOISIES = [];
 function afficherSuite(){}
+
+/* Envoi d'un formulaire : immédiat si le numéro est validé, sinon mis en attente. */
+var ATTENTE = [];
+function envoyerWebhook(url, payload){
+  if (!answers.telephone){ ATTENTE.push([url, payload]); demanderNumero(); return; }
+  poster(url, payload);
+}
+function poster(url, payload){
+  payload.telephone = answers.telephone;
+  payload.telephone_e164 = answers.telephone_e164;
+  if (APERCU) { console.log('APERÇU, non envoyé :', url, payload); return; }
+  fetch(url, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'application/json' },
+    body: JSON.stringify(payload) }).catch(function(){});
+}
+function demanderNumero(){
+  var c = document.getElementById('telCard');
+  c.classList.add('attente');
+  var e = document.getElementById('telErr');
+  e.textContent = 'Indiquez votre numéro pour valider votre demande.';
+  document.getElementById('telField').classList.add('ko');
+  c.scrollIntoView({ behavior:'smooth', block:'start' });
+  setTimeout(function(){ document.getElementById('tel').focus(); }, 350);
+  pister('typ_fi_numero_demande', { en_attente: ATTENTE.length });
+}
 
 var answers = { telephone: '' };
 
@@ -875,28 +909,13 @@ function telValide(n){ return /^0[1-79][0-9]{8}$/.test(n); }
   var champ = document.getElementById('tel');
   var bloc = document.getElementById('telField');
   var btn = document.getElementById('telBtn');
-  if (APERCU) champ.value = '06 12 34 56 78';
-
-  /* Catégories : celles de la verticale d'origine sont retirées, les autres cochées d'office */
-  var cats = document.querySelectorAll('#cats .cat');
-  for (var i = 0; i < cats.length; i++){
-    var c = cats[i].getAttribute('data-c');
-    if (PERMISES.indexOf(c) === -1){ cats[i].hidden = true; continue; }
-    cats[i].classList.add('on');
-    cats[i].addEventListener('click', function(){
-      if (document.getElementById('telCard').classList.contains('fait')) return;
-      this.classList.toggle('on');
-      document.getElementById('catsErr').classList.remove('on');
-    });
-  }
 
   function valider(){
-    CHOISIES = [];
-    var on = document.querySelectorAll('#cats .cat.on');
-    for (var i = 0; i < on.length; i++) CHOISIES.push(on[i].getAttribute('data-c'));
-    if (!CHOISIES.length){ document.getElementById('catsErr').classList.add('on'); pister('typ_fi_aucune_offre'); return; }
     var n = telNormaliser(champ.value);
-    if (!telValide(n)){ bloc.classList.add('ko'); champ.focus(); pister('typ_fi_tel_invalide'); return; }
+    if (!telValide(n)){
+      document.getElementById('telErr').textContent = 'Indiquez un numéro de téléphone valide.';
+      bloc.classList.add('ko'); champ.focus(); pister('typ_fi_tel_invalide'); return;
+    }
     bloc.classList.remove('ko');
     answers.telephone = telAfficher(n);
     answers.telephone_e164 = '+33' + n.slice(1);
@@ -904,12 +923,11 @@ function telValide(n){ return /^0[1-79][0-9]{8}$/.test(n); }
     btn.hidden = true;
     document.getElementById('telCard').classList.add('fait');
     var ok = document.getElementById('telOk');
-    ok.textContent = 'Numéro confirmé : ' + answers.telephone;
+    ok.textContent = 'Numéro validé : ' + answers.telephone + ' — vos demandes sont transmises';
     ok.classList.add('on');
-    pister('typ_fi_tel_ok', { verticale: VERTICALE, offres: CHOISIES.join(',') });
-    setTimeout(function(){
-      for (var i = 0; i < ORDRE.length; i++) if (CHOISIES.indexOf(ORDRE[i]) > -1) OUVRIR[ORDRE[i]]();
-    }, 200);
+    document.getElementById('telCard').classList.remove('attente');
+    pister('typ_fi_tel_ok', { verticale: VERTICALE, en_attente: ATTENTE.length });
+    while (ATTENTE.length){ var a = ATTENTE.shift(); poster(a[0], a[1]); }
   }
   btn.addEventListener('click', valider);
   champ.addEventListener('input', function(){ bloc.classList.remove('ko'); });
@@ -1000,13 +1018,7 @@ function telValide(n){ return /^0[1-79][0-9]{8}$/.test(n); }
       date: new Date().toISOString(),
       page_url: window.location.href
     };
-    if (ZAPIER_ASSURANCE && !APERCU){
-      fetch(ZAPIER_ASSURANCE, {
-        method:'POST', mode:'no-cors',
-        headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function(){});
-    }
+    if (ZAPIER_ASSURANCE) envoyerWebhook(ZAPIER_ASSURANCE, payload);
     propriete('rebond', 'assurance_envoye');
     pister('rebond_5_envoye', { statut: rep2.statut, besoins: rep2.besoins.join(', ') });
 
@@ -1149,10 +1161,7 @@ function compter(el, cible, suffixe){
       date: new Date().toISOString(),
       page_url: window.location.href
     };
-    if (ZAPIER_MANUTENTION && !APERCU){
-      fetch(ZAPIER_MANUTENTION, { method:'POST', mode:'no-cors',
-        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
-    }
+    if (ZAPIER_MANUTENTION) envoyerWebhook(ZAPIER_MANUTENTION, payload);
     propriete('rebond_manutention', 'envoye');
     pister('manut_envoye', { materiel: rep3.materiel || '' });
     setTimeout(afficherSuite, 250);
@@ -1235,10 +1244,7 @@ function compter(el, cible, suffixe){
       date: new Date().toISOString(),
       page_url: window.location.href
     };
-    if (ZAPIER_SECURITE && !APERCU){
-      fetch(ZAPIER_SECURITE, { method:'POST', mode:'no-cors',
-        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
-    }
+    if (ZAPIER_SECURITE) envoyerWebhook(ZAPIER_SECURITE, payload);
     propriete('rebond_securite', 'envoye');
     pister('securite_envoye', { type_local: r.local, besoin: r.besoin });
     setTimeout(afficherSuite, 250);
@@ -1322,10 +1328,7 @@ function compter(el, cible, suffixe){
       date: new Date().toISOString(),
       page_url: window.location.href
     };
-    if (ZAPIER_ENERGIE && eligible && !APERCU){
-      fetch(ZAPIER_ENERGIE, { method:'POST', mode:'no-cors',
-        headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
-    }
+    if (ZAPIER_ENERGIE && eligible) envoyerWebhook(ZAPIER_ENERGIE, payload);
     propriete('rebond_energie', eligible ? 'envoye' : 'ko');
     setTimeout(afficherSuite, 250);
   }
@@ -1338,6 +1341,9 @@ function compter(el, cible, suffixe){
     pister(EV[1]);
   };
 })();
+
+/* ====== OUVERTURE : tous les formulaires permis, directement ====== */
+for (var oi = 0; oi < PERMISES.length; oi++) OUVRIR[PERMISES[oi]]();
 
 /* ====== BANDEAU APERÇU ====== */
 if (APERCU){
