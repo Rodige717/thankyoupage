@@ -14,8 +14,9 @@
      Lien à mettre sur le bouton de l'écran de fin du formulaire :
        https://<domaine>/?v=<verticale>&id_form=<id du formulaire>&utm_source=fba
      v = assu | secu | solaire | energie | manut | voit | uti
+     uti : l'offre AGV remplace l'offre manutention (exclu si moins de 50 salariés).
      La catégorie de la verticale d'origine n'est pas proposée.
-     Option : &masquer=assurance,securite,manut,energie pour forcer la liste.
+     Option : &masquer=assurance,securite,manut,agv,energie pour forcer la liste.
      Aperçu sans envoi : &apercu=hd2026
      ===================================================================== -->
 
@@ -295,6 +296,39 @@ main { flex:1; padding:22px 20px 56px; }
 #manut .fin { text-align:center; padding:6px 0; }
 #manut .fin b { display:block; font-size:16px; font-weight:800; color:#0d4f2c; margin-bottom:6px; }
 #manut .fin span { font-size:14px; color:#2d6b48; line-height:1.5; }
+
+/* REBOND AGV (remplace la manutention pour v=uti) */
+#agv { display:none; margin-top:14px; }
+#agv.on { display:block; animation:in .35s ease-out; }
+#agv .card {
+  display:block; margin-top:0;
+  background:linear-gradient(180deg,#eceffb 0%,#e0e5f7 100%);
+  border-color:#bcc6ec;
+}
+#agv h3 { font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#1f2a6b; }
+#agv .intro { font-size:14px; color:#3d4a8a; line-height:1.55; margin:8px 0 6px; }
+#agv .gratuit {
+  display:inline-block; font-size:12.5px; font-weight:700; color:#1f2a6b;
+  background:rgba(255,255,255,.75); border:1px solid #bcc6ec;
+  border-radius:100px; padding:5px 11px; margin-bottom:16px;
+}
+#agv .nbq {
+  display:inline-block; font-size:12.5px; font-weight:800; color:#fff; background:#3a4bb3;
+  border-radius:100px; padding:5px 11px; margin:0 0 16px 6px;
+}
+#agv .opt { background:rgba(255,255,255,.9); border-color:#c9d1f0; }
+#agv .opt:hover, #agv .opt.selected { background:#fff; border-color:#3a4bb3; }
+#agv .respire { animation-name:respire-indigo; }
+@keyframes respire-indigo {
+  0%, 100% { transform:none; box-shadow:0 0 0 0 rgba(58,75,179,0); }
+  50%      { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(58,75,179,.12); }
+}
+#agv .qtitre { font-size:15px; font-weight:700; margin-bottom:10px; color:#1f2a6b; }
+#agv .grille { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#agv .grille .opt { margin-bottom:0; padding:12px; font-size:14px; }
+#agv .fin { text-align:center; padding:6px 0; }
+#agv .fin b { display:block; font-size:16px; font-weight:800; color:#1f2a6b; margin-bottom:6px; }
+#agv .fin span { font-size:14px; color:#3d4a8a; line-height:1.5; }
 
 /* REBOND SÉCURITÉ */
 #securite { display:none; margin-top:14px; }
@@ -686,6 +720,16 @@ footer a { margin:0 8px; }
     </section>
   </div>
 
+  <!-- ===== REBOND AGV (verticale uti, à la place de la manutention) ===== -->
+  <div id="agv">
+    <section class="card">
+      <h3>Automatisez le transport de charges dans votre entrepôt ou votre usine</h3>
+      <p class="intro">Véhicules à guidage automatique (AGV) et robots mobiles (AMR) : recevez jusqu'à 3 propositions d'intégrateurs pour votre site. Vos coordonnées sont déjà renseignées.</p>
+      <span class="gratuit">Gratuit et sans engagement</span><span class="nbq" id="agvNb">5 questions</span>
+      <div id="agvQ"></div>
+    </section>
+  </div>
+
   <!-- ===== REBOND ÉNERGIE ===== -->
   <div id="energie">
     <section class="card">
@@ -777,6 +821,8 @@ var ZAPIER_ENERGIE     = 'https://hooks.zapier.com/hooks/catch/12217356/4mevcxw/
 var ID_FORM_ENERGIE    = '6204915738260194';
 var ZAPIER_MANUTENTION = 'https://hooks.zapier.com/hooks/catch/12217356/4mcoq2k/';
 var ID_FORM_MANUTENTION= '8153604927381560';
+var ZAPIER_AGV         = 'https://hooks.zapier.com/hooks/catch/12217356/49afrub/';
+var ID_FORM_AGV        = '2668935176884419';   /* formulaire instantané AGV */
 var ZAPIER_SECURITE    = 'https://hooks.zapier.com/hooks/catch/12217356/41clbaz/';
 var ID_FORM_SECURITE   = '3713979055060968';
 
@@ -852,10 +898,13 @@ var MASQUE = p('masquer')
 
 /* Ordre d'affichage : la première catégorie permise s'ouvre, les autres après elle. */
 var ORDRE = ['assurance', 'securite', 'manut', 'energie'];
+/* Utilitaire : l'offre AGV remplace la manutention (chariot / transpalette). */
+if (VERTICALE === 'uti') ORDRE = ['assurance', 'securite', 'agv', 'energie'];
 var OUVRIR = {
   assurance: function(){ window.afficherRebond(); },
   securite:  function(){ window.afficherSecurite(); },
   manut:     function(){ window.afficherManut(); },
+  agv:       function(){ window.afficherAgv(); },
   energie:   function(){ window.afficherEnergie(); }
 };
 var PERMISES = ORDRE.filter(function(c){ return MASQUE.indexOf(c) === -1; });
@@ -1173,6 +1222,103 @@ function compter(el, cible, suffixe){
     poser('materiel');
     var nb = document.getElementById('manutNb');
     if (nb) { nb.textContent = '0 à 6 questions'; compter(nb, 4, ' à 6 questions'); }
+    setTimeout(function(){ respirer(bloc); }, 500);
+  };
+})();
+
+/* ====== REBOND AGV ======
+   Première question = effectif : moins de 50 salariés -> exclu, rien n'est envoyé. */
+(function(){
+  var bloc = document.getElementById('agv');
+  var zone = document.getElementById('agvQ');
+  var Q = {
+    effectif: { t:'Quel est l\'effectif de votre entreprise ?', o:['Moins de 50 salariés','50 à 200 salariés','200 à 500 salariés','Plus de 500 salariés'], g:1 },
+    site:     { t:'Quel site souhaitez-vous équiper ?', o:['Entrepôt logistique','Site industriel / production','Plateforme e-commerce','Autre type de site'], g:1 },
+    solution: { t:'Quel type de solution recherchez-vous ?', o:['Transport de charges (AGV)','Robots mobiles autonomes (AMR)','Solution mixte (transport + levage)','Je ne sais pas encore, je souhaite un diagnostic'] },
+    echeance: { t:'Quelle est l\'échéance de votre projet ?', o:['Moins de 6 mois','6 à 12 mois','Plus de 12 mois'] },
+    fonction: { t:'Quelle est votre fonction ?', o:['Direction générale','Direction logistique','Direction industrielle','Méthodes / Amélioration continue','Responsable d\'exploitation','Autre fonction'], g:1 }
+  };
+  var FILE = ['effectif','site','solution','echeance','fonction'];
+  var rep = {}, pos = 0, envoye = false;
+
+  function poser(id){
+    var q = Q[id];
+    zone.innerHTML = '';
+    var h = document.createElement('p'); h.className = 'qtitre'; h.textContent = q.t; zone.appendChild(h);
+    var box = zone;
+    if (q.g){ box = document.createElement('div'); box.className = 'grille'; zone.appendChild(box); }
+    q.o.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = v;
+      b.addEventListener('click', function(){ repondre(id, v); });
+      box.appendChild(b);
+    });
+    var nb = document.getElementById('agvNb');
+    if (nb) nb.textContent = 'Question ' + (pos + 1) + ' sur ' + FILE.length;
+    pister('agv_' + id);
+  }
+
+  function repondre(id, v){
+    rep[id] = v;
+    if (id === 'effectif' && v === 'Moins de 50 salariés'){ setTimeout(exclure, 180); return; }
+    pos++;
+    if (pos >= FILE.length){ setTimeout(envoyerAgv, 180); return; }
+    var suivant = FILE[pos];
+    setTimeout(function(){ poser(suivant); }, 180);
+  }
+
+  function exclure(){
+    if (envoye) return;
+    envoye = true;
+    zone.innerHTML = '<div class="fin"><b>Merci pour votre réponse</b><span>Ces solutions sont réservées aux entreprises de 50 salariés et plus.</span></div>';
+    var nb = document.getElementById('agvNb'); if (nb) nb.style.display = 'none';
+    propriete('rebond_agv', 'exclu_moins_50');
+    pister('agv_exclu', { effectif: rep.effectif });
+    setTimeout(afficherSuite, 250);
+  }
+
+  function envoyerAgv(){
+    if (envoye) return;
+    envoye = true;
+    zone.innerHTML = '<div class="fin"><b>C\'est noté</b><span>Un expert vous rappelle pour préciser votre projet et vous transmettre jusqu\'à 3 propositions d\'intégrateurs.</span></div>';
+    var nb = document.getElementById('agvNb'); if (nb) nb.style.display = 'none';
+    var payload = {
+      id_form: ID_FORM_AGV,
+      lead_id: makeLeadId(),
+      lead_parent: '',
+      origine: 'TYP formulaire instantané',
+      id_form_origine: FORM_ORIGINE,
+      verticale_origine: VERTICALE,
+      effectif: rep.effectif || '',
+      site: rep.site || '',
+      type_solution: rep.solution || '',
+      echeance: rep.echeance || '',
+      fonction: rep.fonction || '',
+      prenom: answers.prenom || '',
+      nom: answers.nom || '',
+      email: answers.email || '',
+      telephone: answers.telephone || '',
+      entreprise: answers.entreprise || '',
+      code_postal: answers.code_postal || '',
+      canal: 'TYP_' + tracking.canal,
+      source: 'TYP_' + tracking.canal,
+      formulaire: 'Rebond AGV',
+      date: new Date().toISOString(),
+      page_url: window.location.href
+    };
+    if (ZAPIER_AGV) envoyerWebhook(ZAPIER_AGV, payload);
+    else if (APERCU) console.log('APERÇU, webhook AGV non renseigné :', payload);
+    propriete('rebond_agv', 'envoye');
+    pister('agv_envoye', { effectif: rep.effectif || '', solution: rep.solution || '' });
+    setTimeout(afficherSuite, 250);
+  }
+
+  window.afficherAgv = function(){
+    if (bloc.classList.contains('on')) return;
+    bloc.classList.add('on');
+    poser('effectif');
+    var nb = document.getElementById('agvNb');
+    if (nb) { nb.textContent = '0 questions'; compter(nb, 5, ' questions'); setTimeout(function(){ nb.textContent = 'Question 1 sur 5'; }, 700); }
     setTimeout(function(){ respirer(bloc); }, 500);
   };
 })();
