@@ -266,15 +266,17 @@ main { flex:1; padding:22px 20px 56px; }
 }
 #rebond .q > .fam:first-of-type { margin-top:4px; }
 #rebond .sortie {
-  display:block; width:100%; margin-top:12px; padding:6px 0;
-  background:none; border:0; font-family:inherit; font-size:13px; font-weight:600;
-  color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  display:block; width:100%; margin-top:14px; padding:10px 0;
+  background:none; border:0; font-family:inherit; font-size:15px; font-weight:700;
+  color:var(--ink2); text-decoration:underline; text-underline-offset:3px; cursor:pointer;
 }
-#rebond .sortie:hover { color:var(--ink2); }
+#rebond .sortie:hover { color:var(--ink); }
 #rebond .recap { list-style:none; margin:0 0 14px; padding:12px 14px; background:var(--white);
   border:1px solid var(--border); border-radius:12px; }
-#rebond .recap li { font-size:14px; color:var(--ink2); line-height:1.6; display:flex; gap:8px; }
+#rebond .recap li { font-size:14px; color:var(--ink2); line-height:1.6; display:flex; gap:6px; align-items:baseline; }
+#rebond .recap li b { flex:0 0 auto; white-space:nowrap; }
 #rebond .recap li b { color:var(--ink); font-weight:700; }
+#rebond .recap li span { flex:1 1 auto; }
 .rebond-ok { text-align:center; padding:6px 0; }
 .rebond-ok b { display:block; font-size:16px; font-weight:800; margin-bottom:6px; }
 .rebond-ok span { font-size:14px; color:var(--ink2); line-height:1.5; }
@@ -707,8 +709,8 @@ footer a { margin:0 8px; }
         <p>Dernière étape : confirmez votre demande</p>
         <p class="sousq">Jusqu'à 3 courtiers partenaires vont étudier votre situation et vous appeler pour vous proposer leur meilleur tarif.</p>
         <ul class="recap" id="rebondRecap"></ul>
-        <button class="btn" type="button" id="rebondConfirm">Oui, je veux recevoir mes 3 offres</button>
-        <p class="legal">Gratuit et sans engagement. Vous pouvez refuser les offres après les avoir reçues. En confirmant, vous acceptez d'être rappelé par un conseiller en assurance au sujet de cette demande, dans les conditions décrites dans notre <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+        <button class="btn" type="button" id="rebondConfirm">Je veux recevoir mes 3 offres gratuites et sans engagement</button>
+        <p class="legal">En confirmant, vous acceptez d'être rappelé par un conseiller en assurance au sujet de cette demande, dans les conditions décrites dans notre <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">politique de confidentialité</a>. Vous pouvez refuser les offres après les avoir reçues.</p>
         <button type="button" class="sortie" id="rebondNon">Non merci, je n'ai pas besoin d'assurance</button>
       </div>
 
@@ -1117,8 +1119,10 @@ function telValide(n){ return /^0[1-79][0-9]{8}$/.test(n); }
       var li = document.createElement('li');
       var b = document.createElement('b');
       b.textContent = t;
+      var sp = document.createElement('span');
+      sp.textContent = v;
       li.appendChild(b);
-      li.appendChild(document.createTextNode(' ' + v));
+      li.appendChild(sp);
       l.appendChild(li);
     }
     ligne('Comparaison :', rep2.besoins.join(', '));
